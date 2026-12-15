@@ -16,7 +16,7 @@
 }
 
 body {
-  font-family: kanit;
+  font-family: "Kanit", sans-serif;
   padding: 50px;
   background-color: var(--muted-color-100);
 }
@@ -25,6 +25,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: 30px;
 }
 
@@ -61,6 +63,14 @@ body {
 
 .product .product-preview {
   margin-right: 40px;
+}
+
+.product .product-preview img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  background-color: #2e7d32;
 }
 
 .product-text-input {
@@ -126,7 +136,7 @@ input {
 }
 
 textarea {
-  font-family: kanit;
+  font-family: "Kanit", sans-serif;
   border-radius: 30px;
   outline: none;
   border: 5px solid var(--secondary-color);
@@ -137,12 +147,12 @@ textarea {
 }
 
 textarea::placeholder {
-  font-family: kanit;
+  font-family: "Kanit", sans-serif;
   color: var(--muted-color-200);
 }
 
 input::placeholder {
-  font-family: kanit;
+  font-family: "Kanit", sans-serif;
   color: var(--muted-color-200);
 }
 

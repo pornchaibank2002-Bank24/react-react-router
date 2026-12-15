@@ -1,6 +1,43 @@
-function CreateProductForm() {
+// ฟอร์มสร้างสินค้า ถูกเรียกจาก pages/CreateProductPage.jsx
+// ฟอร์มนี้เก็บเฉพาะค่าที่ผู้ใช้พิมพ์ ไม่ยิง API เอง
+// พอกด Create จะส่งค่าให้ onSubmit ที่หน้า CreateProductPage รับไปโพสต์หาเซิร์ฟเวอร์
+// แยกแบบนี้เพราะฟอร์มดูแลช่องกรอก ส่วนหน้าเว็บดูแลว่าบันทึกแล้วจะไปไหนต่อ
+import { useState } from "react";
+
+const emptyForm = {
+  name: "",
+  image: "",
+  price: "",
+  description: "",
+};
+
+function CreateProductForm({ onSubmit }) {
+  const [form, setForm] = useState(emptyForm);
+
+  // ทุกช่องใช้ฟังก์ชันนี้ร่วมกันได้
+  // เพราะ name ของ input ตั้งให้ตรงกับ key ใน state เช่น name="price"
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    // กันไม่ให้เบราว์เซอร์รีเฟรชหน้า ซึ่งจะทำให้ค่าใน state หาย
+    event.preventDefault();
+    onSubmit({
+      name: form.name,
+      image: form.image,
+      description: form.description,
+      // ช่อง input ให้ค่ามาเป็นข้อความ แต่เซิร์ฟเวอร์เก็บราคาเป็นตัวเลข
+      price: Number(form.price),
+    });
+  };
+
   return (
-    <form className="product-form">
+    <form className="product-form" onSubmit={handleSubmit}>
       <h1>Create Product Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +47,8 @@ function CreateProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            value={form.name}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -22,7 +60,8 @@ function CreateProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            value={form.image}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -34,7 +73,8 @@ function CreateProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            value={form.price}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -44,9 +84,9 @@ function CreateProductForm() {
           <textarea
             id="description"
             name="description"
-            type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            value={form.description}
+            onChange={handleChange}
             rows={4}
             cols={30}
           />
